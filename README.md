@@ -22,6 +22,6 @@ The post stops there and says what Quickest does about it. The reel plays the sa
 
 ## Tools and time
 
-Claude Code for the layout, motion, sound and rendering, with HTML, CSS, Python and ffmpeg. No stock footage or generated images. Making both took Claude Code about five minutes, not counting my review.
+Made with the help of Claude Code for the layout, motion, sound and rendering, using HTML, CSS, Python and ffmpeg. No stock footage or generated images. Making both took Claude Code about five minutes, not counting my review.
 
 Source is in `src`. Lexend is used under the SIL Open Font License.
