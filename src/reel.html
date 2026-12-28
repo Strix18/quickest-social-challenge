@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+body{width:1080px;height:1920px;background:#0B0F1A;position:relative;color:#fff}
+#flood,#end{position:absolute;inset:0}#flood{background:#3A4CD1}
+.h{position:absolute;left:80px;width:920px;top:330px;text-wrap:balance;font-size:134px;line-height:1.04;font-weight:700;letter-spacing:-.035em}
+#log{position:absolute;left:60px;right:60px;top:930px;background:#fff;color:#0B0F1A;border-radius:52px;overflow:hidden}
+.row{height:290px;padding:0 48px}.dot{width:140px;height:140px;position:relative}
+.n{font-size:58px;font-weight:600;letter-spacing:-.02em}.s{font-size:42px;font-weight:500;margin-top:8px}.t{margin-left:auto;font-size:38px;color:#5B6478;white-space:nowrap}
+#r2{border-top:2px solid #EBECED}.pulse{position:absolute;inset:0;border-radius:50%;border:5px solid #3A4CD1}
+#end{background:#fff;color:#0B0F1A;padding:640px 80px 0}#end img{width:700px;display:block}#end p{font-size:86px;font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-top:90px}#end span{display:inline-block;margin-top:80px;background:#3A4CD1;color:#fff;border-radius:99px;padding:32px 56px;font-size:44px;font-weight:600}
+</style>
+<div id=flood></div><div class=h id=h></div>
+<div id=log><div class=row id=r1></div><div class=row id=r2></div></div>
+<div id=end><img src="https://venus-scocu-assets.s3.amazonaws.com/3914115428801617"><p>Every call answered.<br>Every night.</p><span>quickest.io</span></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-Math.pow(1-cl(x),4);
+const P='<path d="M6.6 3.5l3 .1 1.5 4-2 1.7a12 12 0 005.6 5.6l1.7-2 4 1.5.1 3c0 1.7-1.4 3.1-3.1 3C10 20 4 14 3.6 6.6 3.5 4.9 4.9 3.5 6.6 3.5z"/>';
+const X='<path d="M5 5l14 14M19 5L5 19"/>',C='<path d="M4 12.5l5.5 5.5L20 7"/>';
+const row=(ic,bg,fg,n,s,t,p)=>`<div class=dot style="background:${bg};color:${fg}">${p!=null?`<i class=pulse style="transform:scale(${1+p*.55});opacity:${1-p}"></i>`:''}<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.300 stroke-linecap=round stroke-linejoin=round>${ic}</svg></div><div><div class=n>${n}</div><div class=s style="color:${fg}">${s}</div></div><div class=t>${t}</div>`;
+const B=['#E8EAFB','#3A4CD1'],R=['#FCE8E8','#C92A2A'],G=['#E3F5EA','#157A3E'];
+function head(txt,t,t0){const k=out((t-t0)/.35);$('h').innerHTML=txt;$('h').style.opacity=t0==0?1:k;$('h').style.transform=`translateY(${t0==0?0:(1-k)*40}px)`}
+window.render=t=>{
+ const f=out((t-5.1)/.5);$('flood').style.clipPath=`circle(${f*2300}px at 540px 960px)`;
+ const pulse=(t*1.1)%1;let shake=0,h2=0;
+ if(t<2)head('A pipe burst. They’re calling you.',t,0);
+ else if(t<3.6)head('You didn’t<br>pick up.',t,2);
+ else if(t<5.1)head('So they called the next plumber.',t,3.6);
+ else if(t<6.9)head('Same call,<br>with Quickest.',t,5.2);
+ else head('Answered.<br>Booked.<br>You slept.',t,6.9);
+ if(t<2)$('r1').innerHTML=row(P,...B,'Your company','Calling'+'.'.repeat(1+Math.floor(t*3)%3),'9:47 PM',pulse);
+ else if(t<5.2){$('r1').innerHTML=row(X,...R,'Your company','No answer','9:47 PM');shake=t<2.4?Math.sin((t-2)*60)*16*(1-(t-2)/.4):0}
+ else if(t<5.9)$('r1').innerHTML=row(P,...B,'Your company','Calling...','9:47 PM',pulse);
+ else $('r1').innerHTML=row(C,...G,'Your company','Answered by Quickest','9:47 PM');
+ if(t>=3.6&&t<5.2){h2=out((t-3.6)/.35)*(1-out((t-5.05)/.15));$('r2').innerHTML=t<4.2?row(P,...B,'The next plumber','Calling...','9:48 PM',pulse):row(C,...G,'The next plumber','6 minute call','9:48 PM')}
+ if(t>=6.9){h2=out((t-6.9)/.35);$('r2').innerHTML=row(C,...G,'Job booked','On your calendar','9:51 PM')}
+ $('r2').style.height=h2*290+'px';$('r2').style.opacity=h2;$('r2').style.borderTopWidth=h2>0?'2px':0;
+ $('log').style.transform=`translateX(${shake}px)`;
+ const e=out((t-8.4)/.45);$('end').style.transform=`translateY(${(1-e)*1920}px)`;
+};render(0)
+</script>

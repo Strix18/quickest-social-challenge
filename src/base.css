@@ -1,0 +1,5 @@
+@font-face{font-family:Lexend;src:url(lexend.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:Lexend,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.row{display:flex;align-items:center;gap:34px}
+.dot{border-radius:50%;display:grid;place-items:center;flex:none}
+.dot svg{width:50%;height:50%}
